@@ -24,7 +24,8 @@ The model will never be 100% accurate. The system is designed as an assistance s
 The architecture is still in progress. Decisions made so far:
 
 - **Microservices**, each major component in its own Docker container
-- **Message queue** between services (Kafka planned)
+- **Central worker pool** for all inspection stations instead of separate inference per station, so new stations and products can be added without new hardware
+- **RabbitMQ as the single message broker**, for both the synchronous inspection path (request/reply with load balancing across workers) and asynchronous events
 - **Inspection jobs** carry the product ID; product details come from the database
 - **Generalist workers**: every worker can run every product model and picks the right one, so no worker sits idle while one product has a high load
 - **One model per product category**
@@ -32,11 +33,39 @@ The architecture is still in progress. Decisions made so far:
 - **Database** products linked with batch numbers for traceability
 - **Dashboard** for live results and line status
 
+## Dashboard
 
+- **Live view (main feature):** choose which running instances to follow and watch their results live, directly from the message broker
+- **Replay:** re-run batches stored in the database (not live)
+
+## Tech Stack
+
+| Area | Choice |
+| --- | --- |
+| Language | Python |
+| Backend services | FastAPI |
+| Message broker | RabbitMQ |
+| Containers | Docker |
+| Object storage | S3-compatible |
+
+## Open Questions
+
+- Service boundaries: which components become their own services
+- Database schema and data retention
+- Consistency between the database write and the published event (e.g. outbox pattern)
+- Idempotency and error handling: worker crashes, retries, duplicate jobs
+- How images enter the system
+- Model storage and versioning
+- Logging and monitoring
+- ML method and first product categories
 
 ## Data
 
 Development starts with public datasets, such as [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad)
+
+## License
+
+[MIT](LICENSE)
 
 ## Disclaimer
 
