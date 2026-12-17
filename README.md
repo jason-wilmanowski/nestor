@@ -29,8 +29,11 @@ The architecture is still in progress. Decisions made so far:
 - **Inspection jobs** carry the product ID; product details come from the database
 - **Generalist workers**: every worker can run every product model and picks the right one, so no worker sits idle while one product has a high load
 - **One model per product category**
-- **Images** stored in S3-compatible object storage, not in the database
-- **Database** products linked with batch numbers for traceability
+- **Images** stored in S3-compatible object storage, not in the database. Services use the standard S3 API, so the storage backend can be swapped
+- **Database:** PostgreSQL, products linked with batch numbers for traceability
+- **Event reliability:** results and their events are kept consistent with the transactional outbox pattern, so no event is lost if a service fails after writing to the database
+- **Models** exported as ONNX and run with ONNX Runtime in the workers
+- **Logging and monitoring** handled by external services
 - **Dashboard** for live results and line status
 
 ## Dashboard
@@ -45,28 +48,25 @@ The architecture is still in progress. Decisions made so far:
 | Language | Python |
 | Backend services | FastAPI |
 | Message broker | RabbitMQ |
+| Database | PostgreSQL |
+| Object storage | S3-compatible, SeaweedFS |
+| Model format | ONNX |
 | Containers | Docker |
-| Object storage | S3-compatible |
+| ML | Anomaly detection framework (to be chosen) |
 
 ## Open Questions
 
 - Service boundaries: which components become their own services
 - Database schema and data retention
-- Consistency between the database write and the published event (e.g. outbox pattern)
-- Idempotency and error handling: worker crashes, retries, duplicate jobs
 - How images enter the system
 - Model storage and versioning
-- Logging and monitoring
 - ML method and first product categories
 
 ## Data
 
-Development starts with public datasets, such as [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad)
+Development starts with public datasets, such as [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad) 
+It does not use any data, images or internal processes from any employer.
 
 ## License
 
 [MIT](LICENSE)
-
-## Disclaimer
-
-This is a personal learning and portfolio project. It does not use any data, images or internal processes from any employer.
