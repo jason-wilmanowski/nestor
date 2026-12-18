@@ -29,17 +29,18 @@ The architecture is still in progress. Decisions made so far:
 - **Inspection jobs** carry the product ID; product details come from the database
 - **Generalist workers**: every worker can run every product model and picks the right one, so no worker sits idle while one product has a high load
 - **One model per product category**
+- **Models** trained with Anomalib, exported as ONNX and run with ONNX Runtime in the workers
 - **Images** stored in S3-compatible object storage, not in the database. Services use the standard S3 API, so the storage backend can be swapped
 - **Database:** PostgreSQL, products linked with batch numbers for traceability
 - **Event reliability:** results and their events are kept consistent with the transactional outbox pattern, so no event is lost if a service fails after writing to the database
-- **Models** exported as ONNX and run with ONNX Runtime in the workers
 - **Logging and monitoring** handled by external services
 - **Dashboard** for live results and line status
 
 ## Dashboard
 
-- **Live view (main feature):** choose which running instances to follow and watch their results live, directly from the message broker
+- **Live view (main feature):** choose which running instances to follow and watch their results live, streamed from RabbitMQ Streams
 - **Replay:** re-run batches stored in the database (not live)
+- **Frontend:** Angular
 
 ## Tech Stack
 
@@ -47,12 +48,13 @@ The architecture is still in progress. Decisions made so far:
 | --- | --- |
 | Language | Python |
 | Backend services | FastAPI |
-| Message broker | RabbitMQ |
+| Frontend | Angular |
+| Message broker | RabbitMQ (incl. RabbitMQ Streams for the live feed) |
 | Database | PostgreSQL |
-| Object storage | S3-compatible, SeaweedFS |
+| Object storage | SeaweedFS |
+| ML | Anomalib |
 | Model format | ONNX |
 | Containers | Docker |
-| ML | Anomaly detection framework (to be chosen) |
 
 ## Open Questions
 
@@ -60,7 +62,6 @@ The architecture is still in progress. Decisions made so far:
 - Database schema and data retention
 - How images enter the system
 - Model storage and versioning
-- ML method and first product categories
 
 ## Data
 
