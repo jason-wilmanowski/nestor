@@ -1,0 +1,12 @@
+
+# general
+.venv/
+.idea/
+__pycache__/
+.ipynb_checkpoints/
+.env
+
+
+# ml operations
+.datasets/
+
