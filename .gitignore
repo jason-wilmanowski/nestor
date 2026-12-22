@@ -6,8 +6,11 @@ __pycache__/
 .env
 
 # ml
-datasets/
-results/
+.datasets/
+.models/
+.notebooks/results/
 *.ckpt
 *.onnx
 *.pt
+
+
