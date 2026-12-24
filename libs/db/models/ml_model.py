@@ -1,0 +1,22 @@
+from datetime import datetime
+import uuid
+
+from libs.db.db_config import Base
+from sqlalchemy import ForeignKey, Enum
+from sqlalchemy.orm import Mapped, mapped_column
+from libs.db.enums import ModelType
+
+
+
+class Batch(Base):
+
+    __tablename__ = 'ml_model'
+
+    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True)
+    product_category_id : Mapped[uuid.UUID] = mapped_column(ForeignKey('product_category.id'))
+    name : Mapped[str] = mapped_column()
+    version : Mapped[float] = mapped_column(default = 1.0)
+    artifact_uri : Mapped[str] = mapped_column()
+    model_type : Mapped[ModelType] = mapped_column(Enum(ModelType))
+    threshold : Mapped[float] = mapped_column()
+    created_at : Mapped[datetime] = mapped_column()

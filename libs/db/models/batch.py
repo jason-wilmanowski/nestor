@@ -12,12 +12,12 @@ class Batch(Base):
 
     __tablename__ = 'batch'
 
-    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True, nullable=False)
-    product_category_id : Mapped[uuid.UUID] = mapped_column(ForeignKey('product_category.id'), nullable=False)
-    name : Mapped[str] = mapped_column(nullable=False)
+    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True)
+    product_category_id : Mapped[uuid.UUID] = mapped_column(ForeignKey('product_category.id'))
+    name : Mapped[str] = mapped_column()
     external_name : Mapped[str | None] = mapped_column()
-    planned_quantity : Mapped[int] = mapped_column(nullable=False)
+    planned_quantity : Mapped[int] = mapped_column()
     removed_quantity : Mapped[int | None] = mapped_column()
-    batch_status : Mapped[BatchStatus] = mapped_column(Enum(BatchStatus), default=BatchStatus.PENDING, nullable=False)
+    batch_status : Mapped[BatchStatus] = mapped_column(Enum(BatchStatus), default=BatchStatus.PENDING)
     started_at : Mapped[datetime | None ] = mapped_column()
     finished_at : Mapped[datetime | None ] = mapped_column()

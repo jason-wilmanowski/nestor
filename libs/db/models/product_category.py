@@ -8,8 +8,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 class Batch(Base):
 
-    __tablename__ = 'batch'
+    __tablename__ = 'product_category'
 
-    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True, nullable=False)
-    name : Mapped[str] = mapped_column(nullable=False)
+    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True)
+    name : Mapped[str] = mapped_column()
     active_model_id : Mapped[uuid.UUID] = mapped_column(ForeignKey('model.id'))
