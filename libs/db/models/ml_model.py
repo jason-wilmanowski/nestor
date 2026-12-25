@@ -2,7 +2,7 @@ from datetime import datetime
 import uuid
 
 from libs.db.db_config import Base
-from sqlalchemy import ForeignKey, Enum
+from sqlalchemy import ForeignKey, Enum, func, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
 from libs.db.enums import ModelType
 
@@ -19,4 +19,4 @@ class Batch(Base):
     artifact_uri : Mapped[str] = mapped_column()
     model_type : Mapped[ModelType] = mapped_column(Enum(ModelType))
     threshold : Mapped[float] = mapped_column()
-    created_at : Mapped[datetime] = mapped_column()
+    created_at : Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
