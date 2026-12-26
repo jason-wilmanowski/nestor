@@ -5,7 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 
 
-class Batch(Base):
+class ProductCategory(Base):
 
     __tablename__ = 'product_category'
 
