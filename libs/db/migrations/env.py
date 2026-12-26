@@ -19,12 +19,16 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 import os
+from pathlib import Path
 from dotenv import load_dotenv
-from libs.db.db_config import Base
+from libs.db.models.db_config import Base
 
-load_dotenv()
+# Alle Models importieren, damit sie in Base.metadata registriert sind (nötig für autogenerate)
+from libs.db.models import batch, inspection, ml_model, outbox, product_category  # noqa: F401
 
-config.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"])
+load_dotenv(Path(__file__).resolve().parents[3] / ".env")
+
+config.set_main_option("sqlalchemy.url", os.environ["POSTGRES_URL"])
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
