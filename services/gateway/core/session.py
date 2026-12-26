@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
-from services.gateway.core.settings import Settings
+from services.gateway.core.settings import settings
 
-engine = create_async_engine(Settings.DATABASE_URL)
+engine = create_async_engine(settings.DATABASE_URL)
 session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 async def get_db_session():
