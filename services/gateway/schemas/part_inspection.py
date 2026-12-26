@@ -11,3 +11,9 @@ class InspectionRequest(BaseModel):
     station: str | None = None
     nest: int | None = None
     image: UploadFile
+
+class InspectionResponse(BaseModel):
+    batch_id: str
+    product_category_id: str
+    part_number: int
+    is_ok: bool
