@@ -19,7 +19,10 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 import os
+from dotenv import load_dotenv
 from libs.db.db_config import Base
+
+load_dotenv()
 
 config.set_main_option("sqlalchemy.url", os.environ["DATABASE_URL"])
 target_metadata = Base.metadata
