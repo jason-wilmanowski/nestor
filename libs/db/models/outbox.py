@@ -4,7 +4,7 @@ from typing import Any
 
 from sqlalchemy import DateTime, func
 
-from libs.db.db_config import Base
+from libs.db.models.db_config import Base
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.dialects.postgresql import JSONB
 

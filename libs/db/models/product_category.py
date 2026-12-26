@@ -1,6 +1,6 @@
 import uuid
 
-from libs.db.db_config import Base
+from libs.db.models.db_config import Base
 from sqlalchemy.orm import Mapped, mapped_column
 
 

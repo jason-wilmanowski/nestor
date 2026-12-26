@@ -1,7 +1,7 @@
 from datetime import datetime
 import uuid
 
-from libs.db.db_config import Base
+from libs.db.models.db_config import Base
 from sqlalchemy import ForeignKey, Enum, DateTime
 from sqlalchemy.orm import Mapped, mapped_column
 from libs.db.enums import BatchStatus
