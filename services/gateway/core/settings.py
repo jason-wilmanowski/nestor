@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     # Inspection Database URL
     DATABASE_URL: str
+    RABBITMQ_URL: str
 
     model_config = SettingsConfigDict(env_file=".env", case_sensitive=True, extra="ignore")
 
