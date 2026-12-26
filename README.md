@@ -67,7 +67,7 @@ The machine PC at a production line is a **client**, not part of the system. It 
 
 | Table | Purpose |
 | --- | --- |
-| `model` | Trained model versions per product category: type, version, artifact path, threshold, creation date |
+| `ml_model.py` | Trained model versions per product category: type, version, artifact path, threshold, creation date |
 | `product_category` | Product categories and their active model |
 | `batch` | Production batches: category, planned quantity, status, start and end time |
 | `part` | Individual parts: batch, serial number |

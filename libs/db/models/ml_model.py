@@ -8,7 +8,7 @@ from libs.db.enums import ModelType
 
 
 
-class Batch(Base):
+class MLModel(Base):
 
     __tablename__ = 'ml_model'
 

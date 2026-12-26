@@ -13,10 +13,10 @@ class Outbox(Base):
 
     __tablename__ = 'outbox'
 
-    id : Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    id : Mapped[uuid.UUID] = mapped_column(default=uuid.uuid4, primary_key=True)
     event_type : Mapped[str] = mapped_column()
     payload : Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at : Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    published_at : Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    published_at : Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
